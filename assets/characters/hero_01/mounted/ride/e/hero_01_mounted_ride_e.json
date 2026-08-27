@@ -1,0 +1,74 @@
+{
+  "character": "hero_01",
+  "variant": "mounted",
+  "animation": "ride",
+  "direction": "e",
+  "fps": 8,
+  "loop": true,
+  "canvas": {
+    "width": 256,
+    "height": 256
+  },
+  "origin": {
+    "x": 128,
+    "y": 224
+  },
+  "frames": [
+    {
+      "index": 1,
+      "file": "hero_01_mounted_ride_e_01.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.1
+    },
+    {
+      "index": 2,
+      "file": "hero_01_mounted_ride_e_02.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.1
+    },
+    {
+      "index": 3,
+      "file": "hero_01_mounted_ride_e_03.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.1
+    },
+    {
+      "index": 4,
+      "file": "hero_01_mounted_ride_e_04.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.1
+    },
+    {
+      "index": 5,
+      "file": "hero_01_mounted_ride_e_05.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.1
+    },
+    {
+      "index": 6,
+      "file": "hero_01_mounted_ride_e_06.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.1
+    },
+    {
+      "index": 7,
+      "file": "hero_01_mounted_ride_e_07.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.1
+    },
+    {
+      "index": 8,
+      "file": "hero_01_mounted_ride_e_08.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "id": "tree_deciduous_01",
+  "type": "Tile",
+  "category": "nature/trees",
+  "file": "tree_deciduous_01.png",
+  "size": {
+    "width": 84,
+    "height": 88
+  },
+  "origin": {
+    "x": 42,
+    "y": 66
+  },
+  "tile": {
+    "top_width": 46,
+    "top_height": 23
+  }
+}

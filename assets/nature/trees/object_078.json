@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "id": "object_078",
+  "type": "Other",
+  "category": "nature/trees",
+  "file": "object_078.png",
+  "size": {
+    "width": 41,
+    "height": 45
+  },
+  "origin": {
+    "x": 20,
+    "y": 44
+  }
+}

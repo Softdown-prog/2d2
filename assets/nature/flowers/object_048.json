@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "id": "object_048",
+  "type": "Plant",
+  "category": "nature/flowers",
+  "file": "object_048.png",
+  "size": {
+    "width": 48,
+    "height": 55
+  },
+  "origin": {
+    "x": 24,
+    "y": 54
+  }
+}

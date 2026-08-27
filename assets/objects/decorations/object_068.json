@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "id": "object_068",
+  "type": "Decoration",
+  "category": "objects/decorations",
+  "file": "object_068.png",
+  "size": {
+    "width": 38,
+    "height": 41
+  },
+  "origin": {
+    "x": 19,
+    "y": 40
+  }
+}

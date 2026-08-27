@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "id": "object_066",
+  "type": "Other",
+  "category": "objects/detected",
+  "file": "object_066.png",
+  "size": {
+    "width": 130,
+    "height": 112
+  },
+  "origin": {
+    "x": 65,
+    "y": 111
+  }
+}

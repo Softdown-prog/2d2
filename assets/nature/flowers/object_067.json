@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "id": "object_067",
+  "type": "Flower",
+  "category": "nature/flowers",
+  "file": "object_067.png",
+  "size": {
+    "width": 28,
+    "height": 19
+  },
+  "origin": {
+    "x": 14,
+    "y": 18
+  }
+}

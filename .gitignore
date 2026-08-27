@@ -1,0 +1,13 @@
+/build/
+/out/
+/.vs/
+/.idea/
+/.vscode/
+*.user
+*.suo
+*.obj
+*.exe
+*.dll
+*.pdb
+CMakeCache.txt
+CMakeFiles/

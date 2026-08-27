@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "id": "object_056",
+  "type": "Bush",
+  "category": "nature/bushes",
+  "file": "object_056.png",
+  "size": {
+    "width": 18,
+    "height": 17
+  },
+  "origin": {
+    "x": 9,
+    "y": 16
+  }
+}

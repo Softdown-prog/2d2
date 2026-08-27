@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "id": "object_051",
+  "type": "Log",
+  "category": "nature/logs",
+  "file": "object_051.png",
+  "size": {
+    "width": 42,
+    "height": 34
+  },
+  "origin": {
+    "x": 21,
+    "y": 33
+  }
+}

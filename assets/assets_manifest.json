@@ -1,0 +1,593 @@
+{
+  "format_version": 1,
+  "assets": [
+    {
+      "id": "tree_deciduous_01",
+      "type": "Tile",
+      "category": "nature/trees",
+      "file": "nature/trees/tree_deciduous_01.png",
+      "metadata": "nature/trees/tree_deciduous_01.json"
+    },
+    {
+      "id": "object_001",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "terrain/path/object_001.png",
+      "metadata": "terrain/path/object_001.json"
+    },
+    {
+      "id": "object_002",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "terrain/path/object_002.png",
+      "metadata": "terrain/path/object_002.json"
+    },
+    {
+      "id": "object_003",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "terrain/path/object_003.png",
+      "metadata": "terrain/path/object_003.json"
+    },
+    {
+      "id": "object_004",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "terrain/dirt/object_004.png",
+      "metadata": "terrain/dirt/object_004.json"
+    },
+    {
+      "id": "object_005",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "terrain/path/object_005.png",
+      "metadata": "terrain/path/object_005.json"
+    },
+    {
+      "id": "object_006",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_006.png",
+      "metadata": "terrain/grass/object_006.json"
+    },
+    {
+      "id": "object_007",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_007.png",
+      "metadata": "terrain/grass/object_007.json"
+    },
+    {
+      "id": "object_008",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "terrain/dirt/object_008.png",
+      "metadata": "terrain/dirt/object_008.json"
+    },
+    {
+      "id": "object_009",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_009.png",
+      "metadata": "terrain/grass/object_009.json"
+    },
+    {
+      "id": "object_010",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "terrain/dirt/object_010.png",
+      "metadata": "terrain/dirt/object_010.json"
+    },
+    {
+      "id": "object_011",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "terrain/dirt/object_011.png",
+      "metadata": "terrain/dirt/object_011.json"
+    },
+    {
+      "id": "object_012",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "terrain/dirt/object_012.png",
+      "metadata": "terrain/dirt/object_012.json"
+    },
+    {
+      "id": "object_013",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_013.png",
+      "metadata": "terrain/grass/object_013.json"
+    },
+    {
+      "id": "object_014",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_014.png",
+      "metadata": "terrain/grass/object_014.json"
+    },
+    {
+      "id": "object_015",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_015.png",
+      "metadata": "terrain/grass/object_015.json"
+    },
+    {
+      "id": "object_016",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_016.png",
+      "metadata": "terrain/grass/object_016.json"
+    },
+    {
+      "id": "object_017",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_017.png",
+      "metadata": "terrain/grass/object_017.json"
+    },
+    {
+      "id": "object_018",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_018.png",
+      "metadata": "terrain/grass/object_018.json"
+    },
+    {
+      "id": "object_019",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_019.png",
+      "metadata": "terrain/grass/object_019.json"
+    },
+    {
+      "id": "object_020",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_020.png",
+      "metadata": "terrain/grass/object_020.json"
+    },
+    {
+      "id": "object_021",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_021.png",
+      "metadata": "terrain/grass/object_021.json"
+    },
+    {
+      "id": "object_022",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_022.png",
+      "metadata": "terrain/grass/object_022.json"
+    },
+    {
+      "id": "object_023",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_023.png",
+      "metadata": "terrain/grass/object_023.json"
+    },
+    {
+      "id": "object_024",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_024.png",
+      "metadata": "terrain/grass/object_024.json"
+    },
+    {
+      "id": "object_025",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_025.png",
+      "metadata": "terrain/grass/object_025.json"
+    },
+    {
+      "id": "object_026",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_026.png",
+      "metadata": "terrain/grass/object_026.json"
+    },
+    {
+      "id": "object_027",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_027.png",
+      "metadata": "terrain/grass/object_027.json"
+    },
+    {
+      "id": "object_028",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "terrain/path/object_028.png",
+      "metadata": "terrain/path/object_028.json"
+    },
+    {
+      "id": "object_029",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "terrain/path/object_029.png",
+      "metadata": "terrain/path/object_029.json"
+    },
+    {
+      "id": "object_030",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "terrain/dirt/object_030.png",
+      "metadata": "terrain/dirt/object_030.json"
+    },
+    {
+      "id": "object_031",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "terrain/path/object_031.png",
+      "metadata": "terrain/path/object_031.json"
+    },
+    {
+      "id": "object_032",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_032.png",
+      "metadata": "terrain/grass/object_032.json"
+    },
+    {
+      "id": "object_033",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "terrain/dirt/object_033.png",
+      "metadata": "terrain/dirt/object_033.json"
+    },
+    {
+      "id": "object_034",
+      "type": "Tile",
+      "category": "terrain/dirt",
+      "file": "terrain/dirt/object_034.png",
+      "metadata": "terrain/dirt/object_034.json"
+    },
+    {
+      "id": "object_035",
+      "type": "Tile",
+      "category": "terrain/grass",
+      "file": "terrain/grass/object_035.png",
+      "metadata": "terrain/grass/object_035.json"
+    },
+    {
+      "id": "object_036",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "terrain/path/object_036.png",
+      "metadata": "terrain/path/object_036.json"
+    },
+    {
+      "id": "object_037",
+      "type": "Tile",
+      "category": "terrain/path",
+      "file": "terrain/path/object_037.png",
+      "metadata": "terrain/path/object_037.json"
+    },
+    {
+      "id": "object_038",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_038.png",
+      "metadata": "nature/flowers/object_038.json"
+    },
+    {
+      "id": "object_039",
+      "type": "Decoration",
+      "category": "objects/detected",
+      "file": "objects/detected/object_039.png",
+      "metadata": "objects/detected/object_039.json"
+    },
+    {
+      "id": "object_040",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_040.png",
+      "metadata": "nature/flowers/object_040.json"
+    },
+    {
+      "id": "object_041",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_041.png",
+      "metadata": "nature/flowers/object_041.json"
+    },
+    {
+      "id": "object_042",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_042.png",
+      "metadata": "nature/flowers/object_042.json"
+    },
+    {
+      "id": "object_043",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_043.png",
+      "metadata": "nature/flowers/object_043.json"
+    },
+    {
+      "id": "object_044",
+      "type": "Fence",
+      "category": "objects/fences",
+      "file": "objects/fences/object_044.png",
+      "metadata": "objects/fences/object_044.json"
+    },
+    {
+      "id": "object_045",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_045.png",
+      "metadata": "nature/flowers/object_045.json"
+    },
+    {
+      "id": "object_046",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_046.png",
+      "metadata": "nature/flowers/object_046.json"
+    },
+    {
+      "id": "object_047",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_047.png",
+      "metadata": "nature/flowers/object_047.json"
+    },
+    {
+      "id": "object_048",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_048.png",
+      "metadata": "nature/flowers/object_048.json"
+    },
+    {
+      "id": "object_049",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_049.png",
+      "metadata": "nature/flowers/object_049.json"
+    },
+    {
+      "id": "object_050",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_050.png",
+      "metadata": "nature/flowers/object_050.json"
+    },
+    {
+      "id": "object_051",
+      "type": "Log",
+      "category": "nature/logs",
+      "file": "nature/logs/object_051.png",
+      "metadata": "nature/logs/object_051.json"
+    },
+    {
+      "id": "object_052",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_052.png",
+      "metadata": "nature/flowers/object_052.json"
+    },
+    {
+      "id": "object_053",
+      "type": "Log",
+      "category": "nature/logs",
+      "file": "nature/logs/object_053.png",
+      "metadata": "nature/logs/object_053.json"
+    },
+    {
+      "id": "object_054",
+      "type": "Rock",
+      "category": "nature/rocks",
+      "file": "nature/rocks/object_054.png",
+      "metadata": "nature/rocks/object_054.json"
+    },
+    {
+      "id": "object_055",
+      "type": "Plant",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_055.png",
+      "metadata": "nature/flowers/object_055.json"
+    },
+    {
+      "id": "object_056",
+      "type": "Bush",
+      "category": "nature/bushes",
+      "file": "nature/bushes/object_056.png",
+      "metadata": "nature/bushes/object_056.json"
+    },
+    {
+      "id": "object_057",
+      "type": "Rock",
+      "category": "nature/rocks",
+      "file": "nature/rocks/object_057.png",
+      "metadata": "nature/rocks/object_057.json"
+    },
+    {
+      "id": "object_058",
+      "type": "Fence",
+      "category": "objects/fences",
+      "file": "objects/fences/object_058.png",
+      "metadata": "objects/fences/object_058.json"
+    },
+    {
+      "id": "object_059",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_059.png",
+      "metadata": "nature/flowers/object_059.json"
+    },
+    {
+      "id": "object_060",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_060.png",
+      "metadata": "nature/flowers/object_060.json"
+    },
+    {
+      "id": "object_061",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_061.png",
+      "metadata": "nature/flowers/object_061.json"
+    },
+    {
+      "id": "object_062",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_062.png",
+      "metadata": "nature/flowers/object_062.json"
+    },
+    {
+      "id": "object_063",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_063.png",
+      "metadata": "nature/flowers/object_063.json"
+    },
+    {
+      "id": "object_064",
+      "type": "Tree",
+      "category": "nature/trees",
+      "file": "nature/trees/object_064.png",
+      "metadata": "nature/trees/object_064.json"
+    },
+    {
+      "id": "object_065",
+      "type": "Stump",
+      "category": "nature/stumps",
+      "file": "nature/stumps/object_065.png",
+      "metadata": "nature/stumps/object_065.json"
+    },
+    {
+      "id": "object_066",
+      "type": "Other",
+      "category": "objects/detected",
+      "file": "objects/detected/object_066.png",
+      "metadata": "objects/detected/object_066.json"
+    },
+    {
+      "id": "object_067",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_067.png",
+      "metadata": "nature/flowers/object_067.json"
+    },
+    {
+      "id": "object_068",
+      "type": "Decoration",
+      "category": "objects/decorations",
+      "file": "objects/decorations/object_068.png",
+      "metadata": "objects/decorations/object_068.json"
+    },
+    {
+      "id": "object_069",
+      "type": "Stump",
+      "category": "nature/stumps",
+      "file": "nature/stumps/object_069.png",
+      "metadata": "nature/stumps/object_069.json"
+    },
+    {
+      "id": "object_070",
+      "type": "Tree",
+      "category": "nature/trees",
+      "file": "nature/trees/object_070.png",
+      "metadata": "nature/trees/object_070.json"
+    },
+    {
+      "id": "object_071",
+      "type": "Log",
+      "category": "nature/logs",
+      "file": "nature/logs/object_071.png",
+      "metadata": "nature/logs/object_071.json"
+    },
+    {
+      "id": "object_072",
+      "type": "Rock",
+      "category": "nature/rocks",
+      "file": "nature/rocks/object_072.png",
+      "metadata": "nature/rocks/object_072.json"
+    },
+    {
+      "id": "object_073",
+      "type": "Tree",
+      "category": "nature/trees",
+      "file": "nature/trees/object_073.png",
+      "metadata": "nature/trees/object_073.json"
+    },
+    {
+      "id": "object_074",
+      "type": "Tree",
+      "category": "nature/trees",
+      "file": "nature/trees/object_074.png",
+      "metadata": "nature/trees/object_074.json"
+    },
+    {
+      "id": "object_075",
+      "type": "Other",
+      "category": "objects/detected",
+      "file": "objects/detected/object_075.png",
+      "metadata": "objects/detected/object_075.json"
+    },
+    {
+      "id": "object_076",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_076.png",
+      "metadata": "nature/flowers/object_076.json"
+    },
+    {
+      "id": "object_077",
+      "type": "Other",
+      "category": "nature/trees",
+      "file": "nature/trees/object_077.png",
+      "metadata": "nature/trees/object_077.json"
+    },
+    {
+      "id": "object_078",
+      "type": "Other",
+      "category": "nature/trees",
+      "file": "nature/trees/object_078.png",
+      "metadata": "nature/trees/object_078.json"
+    },
+    {
+      "id": "object_079",
+      "type": "Other",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_079.png",
+      "metadata": "nature/flowers/object_079.json"
+    },
+    {
+      "id": "object_080",
+      "type": "Other",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_080.png",
+      "metadata": "nature/flowers/object_080.json"
+    },
+    {
+      "id": "object_081",
+      "type": "Other",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_081.png",
+      "metadata": "nature/flowers/object_081.json"
+    },
+    {
+      "id": "object_02",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_02.png",
+      "metadata": "nature/flowers/object_02.json"
+    },
+    {
+      "id": "object_82",
+      "type": "Flower",
+      "category": "nature/flowers",
+      "file": "nature/flowers/object_82.png",
+      "metadata": "nature/flowers/object_82.json"
+    }
+  ]
+}

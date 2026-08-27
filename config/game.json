@@ -1,0 +1,9 @@
+{
+  "window": {
+    "title": "World Game Prototype",
+    "width": 1280,
+    "height": 720,
+    "fullscreen": false,
+    "vsync": true
+  }
+}

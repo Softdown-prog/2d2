@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "id": "object_072",
+  "type": "Rock",
+  "category": "nature/rocks",
+  "file": "object_072.png",
+  "size": {
+    "width": 77,
+    "height": 74
+  },
+  "origin": {
+    "x": 38,
+    "y": 73
+  }
+}
