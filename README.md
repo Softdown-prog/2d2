@@ -40,6 +40,21 @@ Em geradores de configuração única (por exemplo, Ninja), omita `--config Debu
 
 Assets PNG poderão ser carregados pelo `AssetManager` usando SDL3_image. Os JSONs de animação exportados pela Sprite Tool são lidos por `Animation::fromJsonFile`.
 
-## Cena de validação
+## Mundo em regiões e chunks
 
-O executável carrega o tile `assets/terrain/grass/object_035.png` e as animações existentes de `hero_01` em `assets/characters/hero_01`. Use as setas para mover e `M` para alternar a apresentação entre a pé e montado. Feche a janela pelo botão normal do Windows.
+O manifesto em `data/world/world.json` define uma grade de 2 metros por tile, quatro regiões de 2.000 × 2.000 tiles (4 × 4 km) e chunks lógicos de 64 × 64 tiles. Juntas, as quatro regiões suportam os 64 km² planejados. Cada região declara seus chunks em `data/world/regions/<id>/region.json`; o runtime só materializa chunks que estão próximos da câmera.
+
+O chunk demonstrativo atual está em `data/world/regions/region_00/chunks/000_000.json`. Ele contém terreno, caminho e objetos decorativos, é desenhado em projeção isométrica e usa uma câmera que acompanha o herói. A renderização descarta sprites fora da tela e ordena o herói e os objetos pela profundidade visual. Os outros três manifestos de região foram criados vazios de propósito: ainda não há conteúdo de mundo para eles.
+
+Use as setas para mover e `M` para alternar a apresentação entre a pé e montado. Feche a janela pelo botão normal do Windows.
+
+## Editor de mapa
+
+O editor fica isolado em `tools/map_editor/`: seu código está em `tools/map_editor/src/`, seus chunks de trabalho ficam em `tools/map_editor/data/regions/<região>/chunks/` e seu executável em `build/tools/map_editor/worldgame_map_editor.exe`. O jogo continua em `build/worldgame.exe` e o editor não altera o mapa demonstrativo carregado pelo jogo.
+
+- `1`, `2`, `3`: selecionam grama, variação de grama e caminho.
+- `T`, `R`, `B`, `F`: selecionam árvore, rocha, arbusto e flores.
+- `Ctrl` + setas: seleciona o chunk vizinho; `PageUp`/`PageDown`: seleciona região.
+- Clique esquerdo pinta o terreno; `Shift` + clique coloca ou substitui o objeto.
+- `X` + `Shift` + clique remove o objeto; `Ctrl` + `S` grava o chunk.
+- `Esc` fecha o editor.

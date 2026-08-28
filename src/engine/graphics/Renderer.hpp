@@ -24,11 +24,15 @@ public:
     void destroy() noexcept;
 
     [[nodiscard]] SDL_Renderer* nativeHandle() const noexcept { return renderer_; }
+    [[nodiscard]] int width() const noexcept;
+    [[nodiscard]] int height() const noexcept;
     [[nodiscard]] const std::string& error() const noexcept { return error_; }
 
 private:
     SDL_Window* window_ { nullptr };
     SDL_Renderer* renderer_ { nullptr };
+    int width_ { 0 };
+    int height_ { 0 };
     std::string error_;
 };
 

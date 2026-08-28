@@ -6,6 +6,7 @@
 #include <SDL3/SDL_scancode.h>
 
 #include <array>
+#include <algorithm>
 #include <cmath>
 #include <filesystem>
 #include <utility>
@@ -30,18 +31,20 @@ bool Game::onInitialize(engine::Engine& runtime)
 {
     engine_ = &runtime;
     const std::filesystem::path assetRoot { WG_ASSET_ROOT };
-    const auto terrainPath = (assetRoot / "terrain/grass/object_035.png").string();
-    terrain_ = runtime.assets().loadTexture(runtime.renderer(), terrainPath, terrainPath);
-    if (!terrain_) {
-        engine::log::error(runtime.assets().error());
+    const auto worldPath = (std::filesystem::path { WG_PROJECT_ROOT } / "data/world/world.json").string();
+    if (!map_.loadWorld(runtime.renderer(), runtime.assets(), worldPath, assetRoot.string())) {
+        engine::log::error(map_.error());
         return false;
     }
+    camera_.setViewport(runtime.renderer().width(), runtime.renderer().height());
+    camera_.follow(x_, y_);
+    map_.updateStreaming(camera_);
     if (!loadAnimationSet("on_foot", onFootAnimations_) || !loadAnimationSet("mounted", mountedAnimations_)) {
         return false;
     }
     if (!selectAnimation(direction_)) return false;
 
-    engine::log::info("Prototype scene initialized: arrows move, M toggles mounted state");
+    engine::log::info("Map scene initialized: arrows move, M toggles mounted state");
     return true;
 }
 
@@ -100,7 +103,10 @@ void Game::onUpdate(const float deltaTime)
     }
     toggleWasDown_ = toggleDown;
 
-    if (horizontal == 0 && vertical == 0) return;
+    if (horizontal == 0 && vertical == 0) {
+        map_.updateStreaming(camera_);
+        return;
+    }
     const float length = std::sqrt(static_cast<float>(horizontal * horizontal + vertical * vertical));
     const float speed = mounted_ ? mountedSpeed : onFootSpeed;
     x_ += static_cast<float>(horizontal) / length * speed * deltaTime;
@@ -108,8 +114,10 @@ void Game::onUpdate(const float deltaTime)
     const auto requestedDirection = horizontal > 0 ? engine::Direction::East
         : horizontal < 0 ? engine::Direction::West
         : vertical > 0 ? engine::Direction::South : engine::Direction::North;
-    if (requestedDirection != direction_) selectAnimation(requestedDirection);
+    if (requestedDirection != direction_) (void)selectAnimation(requestedDirection);
     animator_.update(deltaTime);
+    camera_.follow(x_, y_);
+    map_.updateStreaming(camera_);
 }
 
 std::shared_ptr<engine::Texture> Game::currentTexture() const
@@ -122,21 +130,25 @@ std::shared_ptr<engine::Texture> Game::currentTexture() const
 
 void Game::onRender(engine::Renderer& renderer)
 {
-    for (float y = -40.0F; y < 800.0F; y += 192.0F) {
-        for (float x = -40.0F; x < 1400.0F; x += 192.0F) {
-            renderer.draw(*terrain_, x, y, 0.75F);
-        }
-    }
+    camera_.setViewport(renderer.width(), renderer.height());
+    map_.drawGround(renderer, camera_);
+    auto sprites = map_.visibleObjects(camera_);
     if (const auto texture = currentTexture()) {
         const auto* frame = animator_.currentFrame();
-        renderer.draw(*texture, x_, y_, frame->scale);
+        const auto* animation = animator_.currentAnimation();
+        if (frame != nullptr && animation != nullptr) {
+            sprites.push_back({texture, x_ + frame->offsetX, y_ + frame->offsetY,
+                               animation->originX, animation->originY, frame->scale, y_});
+        }
     }
+    std::ranges::sort(sprites, {}, &engine::WorldSprite::sortY);
+    for (const auto& sprite : sprites) engine::TileMap::drawSprite(renderer, camera_, sprite);
 }
 
 void Game::onShutdown()
 {
     frameTextures_.clear();
-    terrain_.reset();
+    map_.clear();
     engine_ = nullptr;
     engine::log::info("Prototype scene shutdown");
 }

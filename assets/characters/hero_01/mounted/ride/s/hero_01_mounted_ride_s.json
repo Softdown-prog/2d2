@@ -19,56 +19,56 @@
       "file": "hero_01_mounted_ride_s_01.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 2,
       "file": "hero_01_mounted_ride_s_02.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 3,
       "file": "hero_01_mounted_ride_s_03.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 4,
       "file": "hero_01_mounted_ride_s_04.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 5,
       "file": "hero_01_mounted_ride_s_05.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 6,
       "file": "hero_01_mounted_ride_s_06.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 7,
       "file": "hero_01_mounted_ride_s_07.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 8,
       "file": "hero_01_mounted_ride_s_08.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     }
   ]
 }

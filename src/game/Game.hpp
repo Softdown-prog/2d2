@@ -3,6 +3,8 @@
 #include "engine/core/Application.hpp"
 
 #include "engine/animation/Animator.hpp"
+#include "engine/graphics/Camera.hpp"
+#include "engine/world/TileMap.hpp"
 
 #include <map>
 #include <memory>
@@ -26,14 +28,15 @@ private:
     [[nodiscard]] std::shared_ptr<engine::Texture> currentTexture() const;
 
     engine::Engine* engine_ { nullptr };
-    std::shared_ptr<engine::Texture> terrain_;
+    engine::TileMap map_;
+    engine::Camera camera_;
     AnimationSet onFootAnimations_;
     AnimationSet mountedAnimations_;
     std::unordered_map<std::string, std::shared_ptr<engine::Texture>> frameTextures_;
     engine::Animator animator_;
     engine::Direction direction_ { engine::Direction::South };
-    float x_ { 600.0F };
-    float y_ { 330.0F };
+    float x_ { 0.0F };
+    float y_ { 0.0F };
     bool mounted_ { false };
     bool toggleWasDown_ { false };
 };

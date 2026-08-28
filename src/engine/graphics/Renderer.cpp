@@ -21,6 +21,8 @@ bool Renderer::create(const std::string& title, const int width, const int heigh
         error_ = std::string { "Failed to create window: " } + SDL_GetError();
         return false;
     }
+    width_ = width;
+    height_ = height;
     renderer_ = SDL_CreateRenderer(window_, nullptr);
     if (renderer_ == nullptr) {
         error_ = std::string { "Failed to create renderer: " } + SDL_GetError();
@@ -58,12 +60,30 @@ void Renderer::present() const
     SDL_RenderPresent(renderer_);
 }
 
+int Renderer::width() const noexcept
+{
+    int currentWidth = width_;
+    int currentHeight = height_;
+    if (renderer_ != nullptr) SDL_GetCurrentRenderOutputSize(renderer_, &currentWidth, &currentHeight);
+    return currentWidth;
+}
+
+int Renderer::height() const noexcept
+{
+    int currentWidth = width_;
+    int currentHeight = height_;
+    if (renderer_ != nullptr) SDL_GetCurrentRenderOutputSize(renderer_, &currentWidth, &currentHeight);
+    return currentHeight;
+}
+
 void Renderer::destroy() noexcept
 {
     if (renderer_ != nullptr) SDL_DestroyRenderer(renderer_);
     if (window_ != nullptr) SDL_DestroyWindow(window_);
     renderer_ = nullptr;
     window_ = nullptr;
+    width_ = 0;
+    height_ = 0;
 }
 
 } // namespace wg::engine

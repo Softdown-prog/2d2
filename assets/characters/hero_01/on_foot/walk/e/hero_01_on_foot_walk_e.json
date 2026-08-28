@@ -19,56 +19,56 @@
       "file": "hero_01_on_foot_walk_e_01.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 2,
       "file": "hero_01_on_foot_walk_e_02.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 3,
       "file": "hero_01_on_foot_walk_e_03.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 4,
       "file": "hero_01_on_foot_walk_e_04.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 5,
       "file": "hero_01_on_foot_walk_e_05.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 6,
       "file": "hero_01_on_foot_walk_e_06.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 7,
       "file": "hero_01_on_foot_walk_e_07.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     },
     {
       "index": 8,
       "file": "hero_01_on_foot_walk_e_08.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 0.1
+      "scale": 1.0
     }
   ]
 }

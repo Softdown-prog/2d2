@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "id": "path_tile_04",
+  "type": "Tile",
+  "category": "terrain/path",
+  "file": "path_tile_04.png",
+  "size": {
+    "width": 64,
+    "height": 64
+  },
+  "origin": {
+    "x": 32,
+    "y": 48
+  },
+  "tile": {
+    "top_width": 64,
+    "top_height": 32
+  }
+}

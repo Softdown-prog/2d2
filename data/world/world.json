@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "name": "World Game",
+  "tile_size_meters": 2,
+  "region_size_tiles": 2000,
+  "chunk_size_tiles": 64,
+  "grid": {
+    "half_tile_width": 17,
+    "half_tile_height": 9
+  },
+  "assets": {
+    "grass": { "file": "terrain/grass/object_035.png", "anchor": [32, 48], "scale": 0.75 },
+    "grass_alt": { "file": "terrain/grass/object_025.png", "anchor": [32, 48], "scale": 0.75 },
+    "path": { "file": "terrain/path/object_037.png", "anchor": [32, 48], "scale": 0.75 },
+    "tree": { "file": "nature/trees/tree_deciduous_01.png", "anchor": [42, 66], "scale": 0.78 },
+    "rock": { "file": "nature/rocks/object_054.png", "anchor": [16, 31], "scale": 0.75 },
+    "bush": { "file": "nature/bushes/object_056.png", "anchor": [9, 16], "scale": 0.75 },
+    "flowers": { "file": "nature/flowers/object_038.png", "anchor": [23, 66], "scale": 0.75 }
+  },
+  "regions": [
+    { "id": "region_00", "path": "regions/region_00/region.json" },
+    { "id": "region_01", "path": "regions/region_01/region.json" },
+    { "id": "region_02", "path": "regions/region_02/region.json" },
+    { "id": "region_03", "path": "regions/region_03/region.json" }
+  ]
+}

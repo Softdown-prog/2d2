@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "id": "region_00",
+  "size_tiles": [2000, 2000],
+  "chunks": [
+    {
+      "path": "chunks/000_000.json",
+      "origin": [-70, -51],
+      "size": [140, 102]
+    }
+  ]
+}

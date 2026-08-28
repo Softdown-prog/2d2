@@ -15,6 +15,7 @@ public:
     void update(float deltaTime);
 
     [[nodiscard]] const AnimationFrame* currentFrame() const noexcept;
+    [[nodiscard]] const Animation* currentAnimation() const noexcept { return animation_; }
     [[nodiscard]] bool isPlaying() const noexcept { return playing_; }
 
 private:
