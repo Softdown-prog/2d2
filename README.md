@@ -1,6 +1,6 @@
 # worldgame
 
-Base técnica mínima para um jogo 2D isométrico de estratégia/fantasia. O projeto é C++20, usa CMake como fonte de build e separa infraestrutura genérica (`src/engine`) das regras do jogo (`src/game`).
+Base técnica mínima para um jogo de estratégia/fantasia em 2D top-down, com visão reta de cima (90°). O projeto é C++20, usa CMake como fonte de build e separa infraestrutura genérica (`src/engine`) das regras do jogo (`src/game`).
 
 ## Requisitos
 
@@ -44,9 +44,9 @@ Assets PNG poderão ser carregados pelo `AssetManager` usando SDL3_image. Os JSO
 
 O manifesto em `data/world/world.json` define uma grade de 2 metros por tile, quatro regiões de 2.000 × 2.000 tiles (4 × 4 km) e chunks lógicos de 64 × 64 tiles. Juntas, as quatro regiões suportam os 64 km² planejados. Cada região declara seus chunks em `data/world/regions/<id>/region.json`; o runtime só materializa chunks que estão próximos da câmera.
 
-O chunk demonstrativo atual está em `data/world/regions/region_00/chunks/000_000.json`. Ele contém terreno, caminho e objetos decorativos, é desenhado em projeção isométrica e usa uma câmera que acompanha o herói. A renderização descarta sprites fora da tela e ordena o herói e os objetos pela profundidade visual. Os outros três manifestos de região foram criados vazios de propósito: ainda não há conteúdo de mundo para eles.
+O chunk demonstrativo atual está em `data/world/regions/region_00/chunks/000_000.json`. Ele contém terreno, caminho e objetos decorativos, é desenhado em visão 2D top-down reta, diretamente de cima (90°), e usa uma câmera que acompanha o herói. A renderização descarta sprites fora da tela e ordena o herói e os objetos pela profundidade visual. Os outros três manifestos de região foram criados vazios de propósito: ainda não há conteúdo de mundo para eles.
 
-Use as setas para mover nas oito direções, `Shift` para correr e `M` para alternar a apresentação entre a pé e montado. `Q` e `E` afastam/aproximam a câmera. A câmera recebe coordenadas lógicas do mapa e aplica projeção ortográfica top-down, configurada em 32×32 pixels por tile no `world.json`; ela também possui a conversão inversa tela→mundo, preparada para picking. Ao parar, o herói mantém a última direção. Enquanto os assets são experimentais, uma direção diagonal sem animação própria usa a cardinal mais próxima; quando o PNG/JSON diagonal for adicionado, ele será usado automaticamente. Feche a janela pelo botão normal do Windows.
+Use as setas para mover nas oito direções, `Shift` para correr e `M` para alternar a apresentação entre a pé e montado. `Q` e `E` afastam/aproximam a câmera. A câmera recebe coordenadas lógicas do mapa e aplica uma visão 2D top-down reta, diretamente de cima (90°), configurada em 32×32 pixels por tile no `world.json`; ela também possui a conversão inversa tela→mundo, preparada para picking. Ao parar, o herói mantém a última direção. Enquanto os assets são experimentais, uma direção diagonal sem animação própria usa a cardinal mais próxima; quando o PNG/JSON diagonal for adicionado, ele será usado automaticamente. Feche a janela pelo botão normal do Windows.
 
 ## Regras em Lua
 
@@ -76,7 +76,7 @@ No backend SDL atual, `Renderer` aplica esses efeitos com modulação de cor/alp
 
 ## Tiles de terreno
 
-Os tiles-base ativos agora usam as famílias contínuas `grass_base_*`, `dirt_base_*`, `path_tile_*` e `grass_dirt_transition_*`, todas com arte 64×64, pivô `32,48` e superfície isométrica de 64×32. Os antigos `object_*` foram mantidos como assets legados, mas não são mais usados pelo mundo nem aceitos pela paleta de terreno, pois possuem transparência/padding e deixam lacunas quando aplicados como chão.
+Os tiles-base ativos agora usam as famílias contínuas `grass_base_*`, `dirt_base_*`, `path_tile_*` e `grass_dirt_transition_*`, todas com arte quadrada 64×64 e superfície 2D top-down reta, vista diretamente de cima. Os antigos `object_*` foram mantidos como assets legados, mas não são mais usados pelo mundo nem aceitos pela paleta de terreno, pois possuem transparência/padding e deixam lacunas quando aplicados como chão.
 
 ## Editor de mapa
 
