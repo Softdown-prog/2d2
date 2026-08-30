@@ -1,19 +1,31 @@
 # worldgame
 
-Base técnica mínima para um jogo de estratégia/fantasia em 2D top-down, com visão reta de cima (90°). O projeto é C++20, usa CMake como fonte de build e separa infraestrutura genérica (`src/engine`) das regras do jogo (`src/game`).
+Protótipo técnico de um jogo de estratégia/fantasia em 2D top-down, com visão reta de cima (90°), construído em C++20. O projeto separa a infraestrutura reutilizável em `src/engine` das regras e sistemas do jogo em `src/game`, com mapas em chunks, assets orientados a dados e ferramentas próprias de edição.
+
+> Estado atual: fundações de mundo, câmera, animação, física, scripts Lua, sistemas de RPG e editor de mapas estão implementadas. Combate, UI, rede e conteúdo de jogo completo ainda não fazem parte do protótipo jogável.
+
+## Recursos atuais
+
+- Renderização 2D com SDL3 e carregamento de PNG via SDL3_image.
+- Mundo dividido em regiões e chunks, com carregamento dos chunks próximos à câmera.
+- Câmera ortográfica top-down com zoom, conversão tela → mundo e descarte de sprites fora da tela.
+- Animação direcional do herói a pé ou montado.
+- Colisão AABB cinemática, passo fixo de 60 Hz e deslizamento em obstáculos.
+- Efeitos visuais reutilizáveis: outline, brilho, invisibilidade, veneno, congelamento, água, lava, noite e névoa.
+- Base de RPG independente da renderização: atributos, skills, itens, inventários, equipamento, condições, magias, economia, pets e chat.
+- Scripts de gameplay em Lua 5.4, encapsulados por uma ponte C++ pequena.
+- Editor de mapas separado, com paleta de terrenos/objetos e publicação explícita de chunks.
 
 ## Requisitos
 
-- Windows 10 x64 ou Windows 11 x64
-- CMake 3.24 ou superior
-- MSVC (Visual Studio 2022) recomendado; MinGW-w64/GCC também é suportado quando as dependências forem compatíveis
-- Conexão na primeira configuração: CMake baixa SDL3, SDL3_image, Lua 5.4 e nlohmann/json com `FetchContent`
+- Windows 10 ou 11 x64.
+- CMake 3.24 ou superior.
+- Compilador C++20: Visual Studio 2022/MSVC é o caminho recomendado; MinGW-w64 também pode ser usado se as dependências forem compatíveis.
+- Conexão com a internet na primeira configuração. O CMake baixa SDL3, SDL3_image, Lua 5.4 e nlohmann/json via `FetchContent`.
 
-Python não é necessário para executar o jogo. A Sprite Tool é uma ferramenta externa de produção de assets.
+## Compilar e testar
 
-## Build
-
-No PowerShell, a partir desta pasta:
+No PowerShell, a partir da raiz do repositório:
 
 ```powershell
 cmake -S . -B build
@@ -21,72 +33,96 @@ cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-Para Release:
+Para gerar uma versão de release:
 
 ```powershell
 cmake --build build --config Release
 ```
 
-Em geradores de configuração única (por exemplo, Ninja), omita `--config Debug`.
+Em geradores de configuração única, como Ninja, omita `--config Debug` e `--config Release`.
 
-## Organização
+## Executar
 
-- `config/game.json`: título e opções da janela.
-- `assets/`: imagens, áudio e demais recursos do jogo; os sprites de `hero_01` seguem a árvore de direções preparada.
-- `data/`: dados de jogo, animações e localização.
-- `src/engine/`: janela, renderização, input, relógio, assets, configuração e animação.
-- `src/game/`: camada específica do universo do jogo e ponte para regras em Lua.
-- `tests/`: testes de código independente de SDL.
+Após o build Debug no Visual Studio/MSVC:
 
-Assets PNG poderão ser carregados pelo `AssetManager` usando SDL3_image. Os JSONs de animação exportados pela Sprite Tool são lidos por `Animation::fromJsonFile`.
-
-## Mundo em regiões e chunks
-
-O manifesto em `data/world/world.json` define uma grade de 2 metros por tile, quatro regiões de 2.000 × 2.000 tiles (4 × 4 km) e chunks lógicos de 64 × 64 tiles. Juntas, as quatro regiões suportam os 64 km² planejados. Cada região declara seus chunks em `data/world/regions/<id>/region.json`; o runtime só materializa chunks que estão próximos da câmera.
-
-O chunk demonstrativo atual está em `data/world/regions/region_00/chunks/000_000.json`. Ele contém terreno, caminho e objetos decorativos, é desenhado em visão 2D top-down reta, diretamente de cima (90°), e usa uma câmera que acompanha o herói. A renderização descarta sprites fora da tela e ordena o herói e os objetos pela profundidade visual. Os outros três manifestos de região foram criados vazios de propósito: ainda não há conteúdo de mundo para eles.
-
-Use as setas para mover nas oito direções, `Shift` para correr e `M` para alternar a apresentação entre a pé e montado. `Q` e `E` afastam/aproximam a câmera. A câmera recebe coordenadas lógicas do mapa e aplica uma visão 2D top-down reta, diretamente de cima (90°), configurada em 32×32 pixels por tile no `world.json`; ela também possui a conversão inversa tela→mundo, preparada para picking. Ao parar, o herói mantém a última direção. Enquanto os assets são experimentais, uma direção diagonal sem animação própria usa a cardinal mais próxima; quando o PNG/JSON diagonal for adicionado, ele será usado automaticamente. Feche a janela pelo botão normal do Windows.
-
-## Regras em Lua
-
-`data/scripts/hero_01.lua` contém os atributos iniciais do herói: HP, mana, ataque, defesa, poder mágico e defesa mágica. Na abertura, o jogo inicializa Lua, carrega esse script e valida seus valores antes de abrir a cena. A ponte C++ fica em `src/game/scripting/ScriptRuntime.*` e não inclui combate, consumo de mana, magias ou interface nesta etapa; ela é somente a base para esses sistemas.
-
-## Fundação de RPG
-
-`src/game/rpg/Rpg.*` é a camada de domínio independente de renderização, física, UI e rede. `Character` agrega progressão (nível, experiência, vocação, sexo e unlocks), atributos base/efetivos, recursos, skills, condições, equipamento, outfit, carteira, contêineres e propriedade opcional de pet. Skills são identificadas por string (`sword`, `magic`, `mining`, `fishing` etc.) e progridem sem depender do nível global.
-
-Os serviços genéricos `ItemSystem`, `InventorySystem`, `EquipmentSystem`, `ConditionSystem`, `SpellSystem`, `CombatSystem`, `EconomySystem`, `PetSystem` e `ChatSystem` não codificam itens ou magias individuais. Item, spell e condition são definições/dados com requisitos, cargas, durabilidade, modificadores e gancho Lua opcional. Todos os inventários — mochila, baú, depot, banco, chão, loja NPC e trade — usam o mesmo `Container`, mudando somente seu tipo e limites.
-
-O contrato `IRpgAuthority` separa uma mutação autoritativa de uma requisição de cliente. O protótipo usa `LocalRpgAuthority`; em multiplayer, o servidor deve possuir os `Character` e executar os serviços, enquanto o cliente envia somente intenções. XP, gold, inventário, charges, dano, cura e cooldown nunca devem ser aceitos como estado final vindo do cliente.
-
-## Física cinemática
-
-`src/engine/physics/PhysicsWorld.*` fornece a fundação de física top-down: corpos com posição, velocidade e AABB; colisores estáticos; resolução por eixo, permitindo deslizamento; e integração em passo fixo de 60 Hz no herói. `TileMap` lê opcionalmente `collision: { "offset": [x, y], "size": [width, height] }` de um asset de objeto em `data/world/world.json` e registra esses colliders quando o chunk entra no streaming. O mapa atual ainda não declara colisores, portanto árvores, rochas e terreno continuam atravessáveis até que seus dados de mundo definam explicitamente as áreas sólidas.
-
-## Efeitos visuais 2D
-
-`src/engine/graphics/VisualEffects.*` concentra os estados visuais reutilizáveis de uma entidade: flash vermelho de dano, congelamento azul, veneno pulsante, invisibilidade, brilho mágico, movimento de água, pulso de lava, distorção mágica e outline de seleção. O estado é independente do backend gráfico e é transportado por `WorldSprite`; assets do mundo também podem declarar `visual_effects` no `world.json`, por exemplo:
-
-```json
-"visual_effects": { "water_motion": 1.0 }
+```powershell
+.\build\Debug\worldgame.exe
+.\build\tools\map_editor\worldgame_map_editor.exe
 ```
 
-No backend SDL atual, `Renderer` aplica esses efeitos com modulação de cor/alpha, passagens de halo/outline e deslocamento temporal. No mesmo ponto de extensão existem overlays de noite e névoa. O herói controlado recebe somente o outline dourado por padrão; não há combate, estados ou clima automáticos ainda. A interface foi deliberadamente separada da lógica para uma futura implementação com SDL GPU/shaders programáveis, sem mudar scripts ou dados do mundo.
+Os binários recebem automaticamente as DLLs necessárias do SDL no Windows. A janela do jogo é configurada em [`config/game.json`](config/game.json).
 
-## Tiles de terreno
+### Controles do jogo
 
-Os tiles-base ativos agora usam as famílias contínuas `grass_base_*`, `dirt_base_*`, `path_tile_*` e `grass_dirt_transition_*`, todas com arte quadrada 64×64 e superfície 2D top-down reta, vista diretamente de cima. Os antigos `object_*` foram mantidos como assets legados, mas não são mais usados pelo mundo nem aceitos pela paleta de terreno, pois possuem transparência/padding e deixam lacunas quando aplicados como chão.
+| Tecla | Ação |
+| --- | --- |
+| Setas | Move o herói em oito direções |
+| `Shift` | Corre |
+| `M` | Alterna entre a pé e montado |
+| `Q` / `E` | Diminui / aumenta o zoom |
+| `Esc` ou fechar a janela | Encerra o jogo |
 
-## Editor de mapa
+## Estrutura do projeto
 
-O editor fica isolado em `tools/map_editor/`: seu código está em `tools/map_editor/src/`, seus chunks de trabalho ficam em `tools/map_editor/data/regions/<região>/chunks/` e seu executável em `build/tools/map_editor/worldgame_map_editor.exe`. O jogo continua em `build/worldgame.exe` e o editor não altera o mapa demonstrativo carregado pelo jogo.
+```text
+assets/                 Imagens e metadados JSON de sprites/tiles
+config/game.json        Configuração da janela
+data/                    Mundo, mapas e scripts de gameplay
+src/engine/             Renderização, câmera, input, física, assets e animação
+src/game/               Cena do jogo, RPG e runtime de scripts Lua
+tests/                  Testes sem dependência da janela SDL
+tools/map_editor/        Código e dados de trabalho do editor de mapas
+```
 
-- `1`, `2`, `3`: selecionam grama, variação de grama e caminho.
-- `T`, `R`, `B`, `F`: selecionam árvore, rocha, arbusto e flores.
-- `Ctrl` + setas: seleciona o chunk vizinho; `PageUp`/`PageDown`: seleciona região.
-- A paleta à direita seleciona tiles de grama, terra, caminho e transição com o mouse.
-- `Ctrl` + `P`: publica explicitamente o chunk atual para os dados do jogo; a publicação bloqueia sobreposição com chunks runtime existentes.
-- Clique esquerdo pinta o terreno; `Shift` + clique coloca ou substitui o objeto.
-- `X` + `Shift` + clique remove o objeto; `Ctrl` + `S` grava o chunk.
-- `Esc` fecha o editor.
+`build/` e diretórios que começam com `build` são artefatos gerados localmente e não devem ser versionados.
+
+## Mundo e assets
+
+O manifesto [`data/world/world.json`](data/world/world.json) define tiles de 2 metros, chunks lógicos de 64 × 64 tiles e quatro regiões de 2.000 × 2.000 tiles. Em conjunto, elas cobrem os 64 km² planejados para o mundo. Cada região tem seu próprio manifesto em `data/world/regions/<id>/region.json`.
+
+O mapa de demonstração fica na região `region_00`. Terrenos, objetos decorativos e personagens são especificados por JSON e PNGs no diretório `assets/`. O runtime usa famílias de tiles contínuos para grama, terra, caminhos e transições; os antigos `object_*` permanecem como assets legados.
+
+Os objetos podem declarar colisão e efeitos visuais nos dados do mundo. Exemplo:
+
+```json
+{
+  "collision": { "offset": [0, 0], "size": [1, 1] },
+  "visual_effects": { "water_motion": 1.0 }
+}
+```
+
+## Gameplay e scripting
+
+O herói inicial é definido em [`data/scripts/hero_01.lua`](data/scripts/hero_01.lua). O `ScriptRuntime` valida e carrega atributos básicos antes de inicializar a cena. Lua é a extensão para conteúdo e regras; SDL e renderização continuam desacoplados dos scripts.
+
+A camada de RPG em `src/game/rpg/` é orientada a dados e não depende de UI, física ou rede. Ela contém os serviços de inventário, equipamento, condições, magias, combate, economia, pets e chat. A interface `IRpgAuthority` deixa explícita a separação entre mutações autoritativas e requisições de cliente: em uma futura versão multiplayer, o servidor deve ser dono do estado final de XP, moeda, inventário, dano, cura e cooldowns.
+
+## Editor de mapas
+
+O executável `worldgame_map_editor` mantém os dados de trabalho em `tools/map_editor/data/`. O editor não altera o mapa carregado pelo jogo até que o usuário publique o chunk explicitamente.
+
+| Tecla / ação | Resultado |
+| --- | --- |
+| `1`, `2`, `3` | Seleciona grama, variação de grama ou caminho |
+| `T`, `R`, `B`, `F` | Seleciona árvore, rocha, arbusto ou flores |
+| Clique na paleta | Seleciona um tile de terreno |
+| Clique esquerdo | Pinta o terreno |
+| `Shift` + clique | Cria ou substitui um objeto |
+| `X` + `Shift` + clique | Remove um objeto |
+| `Ctrl` + setas | Troca de chunk |
+| `PageUp` / `PageDown` | Troca de região |
+| `Ctrl` + `S` | Salva o chunk de trabalho |
+| `Ctrl` + `P` | Publica o chunk para os dados do jogo |
+| `Esc` | Fecha o editor |
+
+## Testes
+
+O alvo `worldgame_tests` valida partes que não precisam de janela gráfica: animação, câmera, efeitos visuais, física, dados do mundo, Lua e os serviços de RPG. Execute-o com:
+
+```powershell
+ctest --test-dir build -C Debug --output-on-failure
+```
+
+## Próximos passos
+
+O projeto ainda é uma base de protótipo. Os passos naturais são expandir os dados de mundo, definir colisores para os objetos, conectar as regras de RPG à interface e ao combate, e mover as mutações autoritativas para um servidor quando o multiplayer for iniciado.
