@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "mushroom_03",
+  "type": "Decoration",
+  "category": "objects/decorations",
+  "file": "mushroom_03.png",
+  "size": {
+    "width": 47,
+    "height": 47
+  },
+  "origin": {
+    "x": 23,
+    "y": 46
+  },
+  "projection": "top_down"
+}

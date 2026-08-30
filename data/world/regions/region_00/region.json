@@ -4,9 +4,9 @@
   "size_tiles": [2000, 2000],
   "chunks": [
     {
-      "path": "chunks/000_000.json",
-      "origin": [-70, -51],
-      "size": [140, 102]
+      "path": "chunks/top_down_showcase.json",
+      "origin": [-8, -6],
+      "size": [16, 12]
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "flower_01",
+  "type": "Flower",
+  "category": "nature/flowers",
+  "file": "flower_01.png",
+  "size": {
+    "width": 58,
+    "height": 67
+  },
+  "origin": {
+    "x": 29,
+    "y": 66
+  },
+  "projection": "top_down"
+}

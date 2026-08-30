@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "plant_12",
+  "type": "Plant",
+  "category": "nature/plants",
+  "file": "plant_12.png",
+  "size": {
+    "width": 68,
+    "height": 61
+  },
+  "origin": {
+    "x": 34,
+    "y": 60
+  },
+  "projection": "top_down"
+}

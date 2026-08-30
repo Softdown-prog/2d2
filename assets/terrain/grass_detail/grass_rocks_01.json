@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "grass_rocks_01",
+  "type": "Tile",
+  "category": "terrain/grass_detail",
+  "file": "grass_rocks_01.png",
+  "size": {
+    "width": 64,
+    "height": 64
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 64,
+    "cell_height": 64
+  }
+}

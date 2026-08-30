@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "object_24",
+  "type": "Tile",
+  "category": "terrain/grass_detail",
+  "file": "object_24.png",
+  "size": {
+    "width": 127,
+    "height": 153
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 127,
+    "cell_height": 153
+  }
+}

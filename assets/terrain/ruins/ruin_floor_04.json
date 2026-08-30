@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "ruin_floor_04",
+  "type": "Tile",
+  "category": "terrain/ruins",
+  "file": "ruin_floor_04.png",
+  "size": {
+    "width": 135,
+    "height": 183
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 135,
+    "cell_height": 183
+  }
+}

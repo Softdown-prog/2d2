@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "forest_decoration_08",
+  "type": "Decoration",
+  "category": "objects/decorations",
+  "file": "forest_decoration_08.png",
+  "size": {
+    "width": 103,
+    "height": 157
+  },
+  "origin": {
+    "x": 51,
+    "y": 156
+  },
+  "projection": "top_down"
+}

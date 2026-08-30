@@ -9,28 +9,28 @@
   },
   "assets": {
     "grass": {
-      "file": "terrain/grass/object_035.png",
+      "file": "terrain/grass/grass_base_01.png",
       "anchor": [
         32,
         48
       ],
-      "scale": 0.75
+      "scale": 0.546875
     },
     "grass_alt": {
-      "file": "terrain/grass/object_025.png",
+      "file": "terrain/grass/grass_base_02.png",
       "anchor": [
         32,
         48
       ],
-      "scale": 0.75
+      "scale": 0.546875
     },
     "path": {
-      "file": "terrain/path/object_037.png",
+      "file": "terrain/path/path_tile_01.png",
       "anchor": [
         32,
         48
       ],
-      "scale": 0.75
+      "scale": 0.546875
     },
     "tree": {
       "file": "nature/trees/tree_deciduous_01.png",

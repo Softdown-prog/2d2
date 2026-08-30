@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "forest_ruin_01",
+  "type": "Building",
+  "category": "buildings",
+  "file": "forest_ruin_01.png",
+  "size": {
+    "width": 169,
+    "height": 206
+  },
+  "origin": {
+    "x": 84,
+    "y": 205
+  },
+  "projection": "top_down"
+}

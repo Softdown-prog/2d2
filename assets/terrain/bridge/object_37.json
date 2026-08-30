@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "object_37",
+  "type": "Tile",
+  "category": "terrain/bridge",
+  "file": "object_37.png",
+  "size": {
+    "width": 114,
+    "height": 152
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 114,
+    "cell_height": 152
+  }
+}

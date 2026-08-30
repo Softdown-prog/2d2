@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "large_mossy_rock_01",
+  "type": "Rock",
+  "category": "nature/rocks",
+  "file": "large_mossy_rock_01.png",
+  "size": {
+    "width": 199,
+    "height": 174
+  },
+  "origin": {
+    "x": 99,
+    "y": 173
+  },
+  "projection": "top_down"
+}

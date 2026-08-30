@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "ruin_wall_02",
+  "type": "Tile",
+  "category": "terrain/ruins",
+  "file": "ruin_wall_02.png",
+  "size": {
+    "width": 132,
+    "height": 161
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 132,
+    "cell_height": 161
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "object_49",
+  "type": "Tile",
+  "category": "terrain/sand",
+  "file": "object_49.png",
+  "size": {
+    "width": 116,
+    "height": 172
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 116,
+    "cell_height": 172
+  }
+}

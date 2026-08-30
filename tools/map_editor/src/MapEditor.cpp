@@ -6,6 +6,7 @@
 #include <SDL3/SDL_scancode.h>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <filesystem>
 #include <fstream>
@@ -29,6 +30,13 @@ constexpr int chunkRows = 64;
 constexpr float halfTileWidth = 17.0F;
 constexpr float halfTileHeight = 9.0F;
 constexpr float zoom = 0.55F;
+constexpr float paletteWidth = 300.0F;
+constexpr float paletteTabHeight = 56.0F;
+constexpr float paletteCellSize = 56.0F;
+constexpr int paletteColumns = 5;
+constexpr std::array<const char*, 4> terrainCategories {
+    "terrain/grass", "terrain/dirt", "terrain/path", "terrain/transition"
+};
 
 struct Asset final {
     std::shared_ptr<wg::engine::Texture> texture;
@@ -41,6 +49,13 @@ struct Object final {
     int column { 0 };
     int row { 0 };
     std::string asset;
+};
+
+struct RuntimeAssetDefinition final {
+    std::string file;
+    float anchorX { 0.0F };
+    float anchorY { 0.0F };
+    float scale { 1.0F };
 };
 
 int cellIndex(const int column, const int row)
@@ -59,7 +74,8 @@ public:
         }
         editorDataRoot_ = std::filesystem::path { WG_EDITOR_DATA_ROOT };
         if (!loadAssets() || !loadSelectedChunk()) return false;
-        wg::engine::log::info("Map editor ready: Ctrl+arrows chunk, PageUp/PageDown region, 1/2/3 terrain, T/R/B/F objects, Ctrl+S save, Esc close");
+        updateWindowTitle();
+        wg::engine::log::info("Map editor ready: click palette to select terrain, Ctrl+arrows chunk, PageUp/PageDown region, T/R/B/F objects, Ctrl+S save, Esc close");
         return true;
     }
 
@@ -104,6 +120,10 @@ private:
                 const auto& anchor = value.at("anchor");
                 assets_.emplace(name, Asset {std::move(texture), anchor.at(0).get<float>(),
                                              anchor.at(1).get<float>(), value.value("scale", 1.0F)});
+                runtimeAssetDefinitions_.emplace(name, RuntimeAssetDefinition {
+                    value.at("file").get<std::string>(), anchor.at(0).get<float>(), anchor.at(1).get<float>(),
+                    value.value("scale", 1.0F),
+                });
             }
             loadTerrainCatalog(assetRoot);
             return true;
@@ -123,12 +143,28 @@ private:
 
             const auto id = metadata.at("id").get<std::string>();
             const auto category = metadata.at("category").get<std::string>();
+            const auto fileName = metadata.at("file").get<std::string>();
+            const bool isSurfaceTile = (category == "terrain/grass" && fileName.starts_with("grass_base_"))
+                || (category == "terrain/dirt" && fileName.starts_with("dirt_base_"))
+                || (category == "terrain/path" && fileName.starts_with("path_tile_"))
+                || (category == "terrain/transition" && fileName.starts_with("grass_dirt_transition_"));
+            if (!isSurfaceTile) continue;
             const auto& origin = metadata.at("origin");
-            const auto texturePath = entry.path().parent_path() / metadata.at("file").get<std::string>();
+            const auto& top = metadata.at("tile");
+            const auto texturePath = entry.path().parent_path() / fileName;
             auto texture = engine_.assets().loadTexture(engine_.renderer(), texturePath.string(), texturePath.string());
             if (!texture) throw std::runtime_error { engine_.assets().error() };
+            // Surface art is 64x32, while the established editor grid is 34x18.
+            // Fit the sprite to that logical diamond instead of using the larger object scale.
+            const float horizontalScale = (halfTileWidth * 2.0F) / top.at("top_width").get<float>();
+            const float verticalScale = (halfTileHeight * 2.0F) / top.at("top_height").get<float>();
+            const float surfaceScale = (horizontalScale + verticalScale) * 0.5F;
             assets_.insert_or_assign(id, Asset {std::move(texture), origin.at("x").get<float>(),
-                                                origin.at("y").get<float>(), 0.75F});
+                                                origin.at("y").get<float>(), surfaceScale});
+            runtimeAssetDefinitions_.insert_or_assign(id, RuntimeAssetDefinition {
+                texturePath.lexically_relative(assetRoot).generic_string(), origin.at("x").get<float>(),
+                origin.at("y").get<float>(), surfaceScale,
+            });
             terrainCatalog_[category].push_back(id);
         }
         for (auto& [category, entries] : terrainCatalog_) std::ranges::sort(entries);
@@ -194,13 +230,16 @@ private:
         const bool saveDown = controlDown && input.isKeyDown(SDL_SCANCODE_S);
         if (saveDown && !saveWasDown_) saveChunk();
         saveWasDown_ = saveDown;
-        const bool leftPressed = keyPressed(SDL_SCANCODE_LEFT);
+        const bool publishDown = controlDown && input.isKeyDown(SDL_SCANCODE_P);
+        if (publishDown && !publishWasDown_) publishChunk();
+        publishWasDown_ = publishDown;
+        const bool leftKeyPressed = keyPressed(SDL_SCANCODE_LEFT);
         const bool rightPressed = keyPressed(SDL_SCANCODE_RIGHT);
         const bool upPressed = keyPressed(SDL_SCANCODE_UP);
         const bool downPressed = keyPressed(SDL_SCANCODE_DOWN);
         const bool pageUpPressed = keyPressed(SDL_SCANCODE_PAGEUP);
         const bool pageDownPressed = keyPressed(SDL_SCANCODE_PAGEDOWN);
-        if (controlDown && leftPressed) selectChunk(-1, 0, 0);
+        if (controlDown && leftKeyPressed) selectChunk(-1, 0, 0);
         if (controlDown && rightPressed) selectChunk(1, 0, 0);
         if (controlDown && upPressed) selectChunk(0, -1, 0);
         if (controlDown && downPressed) selectChunk(0, 1, 0);
@@ -210,10 +249,18 @@ private:
         float mouseX = 0.0F;
         float mouseY = 0.0F;
         const auto buttons = SDL_GetMouseState(&mouseX, &mouseY);
+        const bool leftDown = (buttons & SDL_BUTTON_LMASK) != 0;
+        const bool leftPressed = leftDown && !mouseWasDown_;
+        mouseWasDown_ = leftDown;
+        if (mouseX >= mapViewportWidth()) {
+            if (leftPressed) selectPaletteAsset(mouseX, mouseY);
+            hoveredColumn_ = -1;
+            hoveredRow_ = -1;
+            return;
+        }
         const auto [column, row] = screenToCell(mouseX, mouseY);
         hoveredColumn_ = column;
         hoveredRow_ = row;
-        const bool leftDown = (buttons & SDL_BUTTON_LMASK) != 0;
         if (leftDown && inside(column, row)) {
             if (SDL_GetModState() & SDL_KMOD_SHIFT) paintObject(column, row);
             else {
@@ -247,6 +294,7 @@ private:
         }
         for (const auto& object : sorted) drawAsset(object.asset, object.column, object.row);
         drawSelection();
+        drawPalette();
         renderer.present();
     }
 
@@ -272,6 +320,86 @@ private:
         SDL_RenderLine(renderer, x + width, y, x, y + height);
         SDL_RenderLine(renderer, x, y + height, x - width, y);
         SDL_RenderLine(renderer, x - width, y, x, y - height);
+    }
+
+    void drawPalette()
+    {
+        auto& renderer = engine_.renderer();
+        auto* nativeRenderer = renderer.nativeHandle();
+        const float x = mapViewportWidth();
+        const float height = static_cast<float>(renderer.height());
+        SDL_SetRenderDrawColor(nativeRenderer, 18, 25, 34, SDL_ALPHA_OPAQUE);
+        const SDL_FRect panel { x, 0.0F, paletteWidth, height };
+        SDL_RenderFillRect(nativeRenderer, &panel);
+
+        const float tabWidth = paletteWidth / static_cast<float>(terrainCategories.size());
+        for (std::size_t index = 0; index < terrainCategories.size(); ++index) {
+            const bool selected = activeTerrainCategory_ == terrainCategories[index];
+            const SDL_FRect tab { x + static_cast<float>(index) * tabWidth + 3.0F, 4.0F,
+                                  tabWidth - 6.0F, paletteTabHeight - 8.0F };
+            SDL_SetRenderDrawColor(nativeRenderer, selected ? 197 : 70, selected ? 171 : 86,
+                                   selected ? 58 : 105, SDL_ALPHA_OPAQUE);
+            SDL_RenderRect(nativeRenderer, &tab);
+            const auto& assets = terrainCatalog_[terrainCategories[index]];
+            if (!assets.empty()) drawAssetAt(assets.front(), tab.x + tab.w * 0.5F, tab.y + tab.h * 0.76F, 0.42F);
+        }
+
+        const auto catalog = terrainCatalog_.find(activeTerrainCategory_);
+        if (catalog == terrainCatalog_.end()) return;
+        for (std::size_t index = 0; index < catalog->second.size(); ++index) {
+            const int column = static_cast<int>(index % paletteColumns);
+            const int row = static_cast<int>(index / paletteColumns);
+            const float cellX = x + static_cast<float>(column) * paletteCellSize;
+            const float cellY = paletteTabHeight + static_cast<float>(row) * paletteCellSize;
+            if (cellY + paletteCellSize > height) break;
+            const SDL_FRect cell { cellX + 3.0F, cellY + 3.0F, paletteCellSize - 6.0F, paletteCellSize - 6.0F };
+            const bool selected = catalog->second[index] == terrainBrush_;
+            SDL_SetRenderDrawColor(nativeRenderer, selected ? 255 : 58, selected ? 220 : 76,
+                                   selected ? 78 : 90, SDL_ALPHA_OPAQUE);
+            SDL_RenderRect(nativeRenderer, &cell);
+            drawAssetAt(catalog->second[index], cellX + paletteCellSize * 0.5F,
+                        cellY + paletteCellSize * 0.77F, 0.48F);
+        }
+    }
+
+    void drawAssetAt(const std::string& name, const float anchorX, const float anchorY, const float scale)
+    {
+        const auto asset = assets_.find(name);
+        if (asset == assets_.end()) return;
+        engine_.renderer().draw(*asset->second.texture, anchorX - asset->second.anchorX * scale,
+                                anchorY - asset->second.anchorY * scale, scale);
+    }
+
+    void selectPaletteAsset(const float mouseX, const float mouseY)
+    {
+        const float panelX = mapViewportWidth();
+        if (mouseY < paletteTabHeight) {
+            const float tabWidth = paletteWidth / static_cast<float>(terrainCategories.size());
+            const auto index = static_cast<std::size_t>((mouseX - panelX) / tabWidth);
+            if (index < terrainCategories.size()) {
+                activeTerrainCategory_ = terrainCategories[index];
+                updateWindowTitle();
+            }
+            return;
+        }
+        const auto catalog = terrainCatalog_.find(activeTerrainCategory_);
+        if (catalog == terrainCatalog_.end()) return;
+        const int column = static_cast<int>((mouseX - panelX) / paletteCellSize);
+        const int row = static_cast<int>((mouseY - paletteTabHeight) / paletteCellSize);
+        if (column < 0 || column >= paletteColumns || row < 0) return;
+        const std::size_t index = static_cast<std::size_t>(row * paletteColumns + column);
+        if (index >= catalog->second.size()) return;
+        terrainBrush_ = catalog->second[index];
+        objectBrush_.clear();
+        updateWindowTitle();
+        wg::engine::log::info("Selected terrain brush: " + terrainBrush_);
+    }
+
+    void updateWindowTitle()
+    {
+        engine_.renderer().setWindowTitle("World Game Map Editor - " + activeTerrainCategory_
+            + " - " + regionIds_.at(selectedRegion_) + " / "
+            + std::to_string(chunkColumn_) + "," + std::to_string(chunkRow_));
     }
 
     bool saveChunk()
@@ -304,6 +432,105 @@ private:
         }
     }
 
+    void publishChunk()
+    {
+        if (!saveChunk()) return;
+        try {
+            const auto worldPath = std::filesystem::path { WG_PROJECT_ROOT } / "data/world/world.json";
+            auto world = json::parse(std::ifstream { worldPath });
+            const auto worldDirectory = worldPath.parent_path();
+            const auto regionId = regionIds_.at(selectedRegion_);
+            const auto region = std::ranges::find_if(world.at("regions"), [&regionId](const json& value) {
+                return value.at("id").get<std::string>() == regionId;
+            });
+            if (region == world.at("regions").end()) throw std::runtime_error { "Selected region is not in world.json" };
+            const auto regionPath = worldDirectory / region->at("path").get<std::string>();
+            auto regionData = json::parse(std::ifstream { regionPath });
+
+            const int originColumn = chunkColumn_ * chunkColumns;
+            const int originRow = chunkRow_ * chunkRows;
+            const std::string runtimePath = "chunks/editor_" + selectedChunkFileName();
+            for (const auto& worldRegion : world.at("regions")) {
+                const auto otherRegionId = worldRegion.at("id").get<std::string>();
+                const auto otherRegionPath = worldDirectory / worldRegion.at("path").get<std::string>();
+                const auto otherRegionData = json::parse(std::ifstream { otherRegionPath });
+                for (const auto& descriptor : otherRegionData.value("chunks", json::array())) {
+                    const auto descriptorPath = descriptor.at("path").get<std::string>();
+                    if (otherRegionId == regionId && descriptorPath == runtimePath) continue;
+                    const auto& origin = descriptor.at("origin");
+                    const auto& size = descriptor.at("size");
+                    const int existingColumn = origin.at(0).get<int>();
+                    const int existingRow = origin.at(1).get<int>();
+                    const int existingColumns = size.at(0).get<int>();
+                    const int existingRows = size.at(1).get<int>();
+                    const bool overlaps = originColumn < existingColumn + existingColumns
+                        && originColumn + chunkColumns > existingColumn
+                        && originRow < existingRow + existingRows
+                        && originRow + chunkRows > existingRow;
+                    if (overlaps) {
+                        throw std::runtime_error { "Publish blocked: selected chunk overlaps runtime chunk '"
+                            + otherRegionId + "/" + descriptorPath + "'" };
+                    }
+                }
+            }
+
+            const auto editorChunk = json::parse(std::ifstream { chunkPath_ });
+            auto registerRuntimeAsset = [this, &world](const std::string& name) {
+                if (world.at("assets").contains(name)) return;
+                const auto definition = runtimeAssetDefinitions_.find(name);
+                if (definition == runtimeAssetDefinitions_.end()) {
+                    throw std::runtime_error { "Cannot publish unknown asset: " + name };
+                }
+                world["assets"][name] = {
+                    {"file", definition->second.file},
+                    {"anchor", {definition->second.anchorX, definition->second.anchorY}},
+                    {"scale", definition->second.scale},
+                };
+            };
+            registerRuntimeAsset(editorChunk.at("ground").at("fill").get<std::string>());
+            for (const auto& overlay : editorChunk.value("overlays", json::array())) {
+                registerRuntimeAsset(overlay.at("asset").get<std::string>());
+            }
+            for (const auto& object : editorChunk.value("objects", json::array())) {
+                registerRuntimeAsset(object.at("asset").get<std::string>());
+            }
+
+            const auto runtimeChunk = regionPath.parent_path() / runtimePath;
+            writeJsonFile(runtimeChunk, editorChunk);
+            bool descriptorUpdated = false;
+            for (auto& descriptor : regionData["chunks"]) {
+                if (descriptor.at("path").get<std::string>() != runtimePath) continue;
+                descriptor = {{"path", runtimePath}, {"origin", {originColumn, originRow}},
+                              {"size", {chunkColumns, chunkRows}}};
+                descriptorUpdated = true;
+                break;
+            }
+            if (!descriptorUpdated) {
+                regionData["chunks"].push_back({{"path", runtimePath}, {"origin", {originColumn, originRow}},
+                                                {"size", {chunkColumns, chunkRows}}});
+            }
+            writeJsonFile(worldPath, world);
+            writeJsonFile(regionPath, regionData);
+            wg::engine::log::info("Published chunk to runtime: " + runtimeChunk.string());
+        } catch (const std::exception& exception) {
+            wg::engine::log::error(std::string { "Could not publish chunk: " } + exception.what());
+        }
+    }
+
+    static void writeJsonFile(const std::filesystem::path& path, const json& value)
+    {
+        std::filesystem::create_directories(path.parent_path());
+        auto temporary = path;
+        temporary += ".tmp";
+        {
+            std::ofstream output { temporary };
+            if (!output) throw std::runtime_error { "Could not write temporary file: " + temporary.string() };
+            output << value.dump(2) << '\n';
+        }
+        std::filesystem::copy_file(temporary, path, std::filesystem::copy_options::overwrite_existing);
+        std::filesystem::remove(temporary);
+    }
+
     void selectChunk(const int deltaColumn, const int deltaRow, const int deltaRegion)
     {
         const int nextRegion = std::clamp(selectedRegion_ + deltaRegion, 0, static_cast<int>(regionIds_.size()) - 1);
@@ -315,15 +542,20 @@ private:
         selectedRegion_ = nextRegion;
         chunkColumn_ = nextColumn;
         chunkRow_ = nextRow;
-        loadSelectedChunk();
+        if (loadSelectedChunk()) updateWindowTitle();
     }
 
     [[nodiscard]] std::filesystem::path selectedChunkPath() const
     {
+        return editorDataRoot_ / "regions" / regionIds_.at(selectedRegion_) / "chunks" / selectedChunkFileName();
+    }
+
+    [[nodiscard]] std::string selectedChunkFileName() const
+    {
         std::ostringstream fileName;
         fileName << std::setw(3) << std::setfill('0') << chunkColumn_ << '_'
                  << std::setw(3) << std::setfill('0') << chunkRow_ << ".json";
-        return editorDataRoot_ / "regions" / regionIds_.at(selectedRegion_) / "chunks" / fileName.str();
+        return fileName.str();
     }
 
     bool keyPressed(const SDL_Scancode key)
@@ -338,13 +570,13 @@ private:
     {
         const float centeredColumn = static_cast<float>(column) - static_cast<float>(chunkColumns - 1) * 0.5F;
         const float centeredRow = static_cast<float>(row) - static_cast<float>(chunkRows - 1) * 0.5F;
-        return {static_cast<float>(engine_.renderer().width()) * 0.5F + (centeredColumn - centeredRow) * halfTileWidth * zoom,
+        return {mapViewportWidth() * 0.5F + (centeredColumn - centeredRow) * halfTileWidth * zoom,
                 static_cast<float>(engine_.renderer().height()) * 0.5F + (centeredColumn + centeredRow) * halfTileHeight * zoom};
     }
 
     [[nodiscard]] std::pair<int, int> screenToCell(const float x, const float y)
     {
-        const float centeredX = (x - static_cast<float>(engine_.renderer().width()) * 0.5F) / zoom;
+        const float centeredX = (x - mapViewportWidth() * 0.5F) / zoom;
         const float centeredY = (y - static_cast<float>(engine_.renderer().height()) * 0.5F) / zoom;
         const float column = (centeredX / halfTileWidth + centeredY / halfTileHeight) * 0.5F
             + static_cast<float>(chunkColumns - 1) * 0.5F;
@@ -358,15 +590,22 @@ private:
         return column >= 0 && column < chunkColumns && row >= 0 && row < chunkRows;
     }
 
+    [[nodiscard]] float mapViewportWidth()
+    {
+        return std::max(1.0F, static_cast<float>(engine_.renderer().width()) - paletteWidth);
+    }
+
     wg::engine::Engine engine_;
     std::filesystem::path editorDataRoot_;
     std::filesystem::path chunkPath_;
     std::unordered_map<std::string, Asset> assets_;
+    std::unordered_map<std::string, RuntimeAssetDefinition> runtimeAssetDefinitions_;
     std::unordered_map<std::string, std::vector<std::string>> terrainCatalog_;
     std::vector<std::string> regionIds_;
     std::vector<std::string> terrain_;
     std::vector<Object> objects_;
     std::string terrainBrush_ { "grass_alt" };
+    std::string activeTerrainCategory_ { "terrain/grass" };
     std::string objectBrush_ { "tree" };
     int hoveredColumn_ { -1 };
     int hoveredRow_ { -1 };
@@ -375,7 +614,9 @@ private:
     int chunkRow_ { 0 };
     int regionSizeTiles_ { 0 };
     bool saveWasDown_ { false };
+    bool publishWasDown_ { false };
     bool dirty_ { false };
+    bool mouseWasDown_ { false };
     std::unordered_map<SDL_Scancode, bool> keyWasDown_;
 };
 

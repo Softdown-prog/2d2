@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "river_island_curve_01",
+  "type": "Tile",
+  "category": "terrain/shore",
+  "file": "river_island_curve_01.png",
+  "size": {
+    "width": 129,
+    "height": 161
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 129,
+    "cell_height": 161
+  }
+}

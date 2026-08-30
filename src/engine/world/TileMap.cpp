@@ -30,7 +30,10 @@ bool TileMap::loadWorld(const Renderer& renderer, AssetManager& assets, const st
         const auto& grid = world.at("grid");
         halfTileWidth_ = grid.at("half_tile_width").get<float>();
         halfTileHeight_ = grid.at("half_tile_height").get<float>();
-        if (halfTileWidth_ <= 0.0F || halfTileHeight_ <= 0.0F) {
+        topDownTileWidth_ = grid.value("top_down_tile_width", 32.0F);
+        topDownTileHeight_ = grid.value("top_down_tile_height", 32.0F);
+        if (halfTileWidth_ <= 0.0F || halfTileHeight_ <= 0.0F
+            || topDownTileWidth_ <= 0.0F || topDownTileHeight_ <= 0.0F) {
             error_ = "World tile dimensions must be positive";
             return false;
         }
@@ -43,10 +46,33 @@ bool TileMap::loadWorld(const Renderer& renderer, AssetManager& assets, const st
                 return false;
             }
             const auto& anchor = value.at("anchor");
-            assetDefinitions_.emplace(name, AssetDefinition {
-                std::move(texture), anchor.at(0).get<float>(), anchor.at(1).get<float>(),
-                value.value("scale", 1.0F),
-            });
+            AssetDefinition definition {std::move(texture), anchor.at(0).get<float>(),
+                                        anchor.at(1).get<float>(), value.value("scale", 1.0F)};
+            if (value.contains("visual_effects")) {
+                const auto& effects = value.at("visual_effects");
+                definition.visualEffects = {
+                    effects.value("damage_flash", 0.0F), effects.value("frozen", 0.0F),
+                    effects.value("poisoned", 0.0F), effects.value("invisibility", 0.0F),
+                    effects.value("magical_glow", 0.0F), effects.value("water_motion", 0.0F),
+                    effects.value("lava_motion", 0.0F), effects.value("magic_distortion", 0.0F),
+                    effects.value("selected_outline", 0.0F),
+                };
+            }
+            if (value.contains("collision")) {
+                const auto& collision = value.at("collision");
+                const auto& offset = collision.at("offset");
+                const auto& size = collision.at("size");
+                definition.hasCollider = true;
+                definition.colliderOffsetX = offset.at(0).get<float>();
+                definition.colliderOffsetY = offset.at(1).get<float>();
+                definition.colliderWidth = size.at(0).get<float>();
+                definition.colliderHeight = size.at(1).get<float>();
+                if (definition.colliderWidth <= 0.0F || definition.colliderHeight <= 0.0F) {
+                    error_ = "Asset collision dimensions must be positive";
+                    return false;
+                }
+            }
+            assetDefinitions_.emplace(name, std::move(definition));
         }
 
         const auto worldDirectory = std::filesystem::path { worldPath }.parent_path();
@@ -74,6 +100,11 @@ bool TileMap::loadWorld(const Renderer& renderer, AssetManager& assets, const st
         clear();
         return false;
     }
+}
+
+void TileMap::configureCamera(Camera& camera) const noexcept
+{
+    camera.setProjection(ProjectionMode::TopDown, topDownTileWidth_, topDownTileHeight_);
 }
 
 void TileMap::updateStreaming(const Camera& camera)
@@ -119,8 +150,15 @@ bool TileMap::loadChunk(ChunkDefinition& chunk)
                 return false;
             }
             const auto [column, row] = cellFromJson(object.at("cell"));
-            chunk.objects.push_back(makeSprite(asset->second, chunk.originColumn + column,
-                                               chunk.originRow + row));
+            const auto sprite = makeSprite(asset->second, chunk.originColumn + column,
+                                           chunk.originRow + row);
+            chunk.objects.push_back(sprite);
+            if (asset->second.hasCollider) {
+                staticColliders_.push_back({{sprite.worldX + asset->second.colliderOffsetX,
+                                             sprite.worldY + asset->second.colliderOffsetY},
+                                            {asset->second.colliderWidth * 0.5F,
+                                             asset->second.colliderHeight * 0.5F}});
+            }
         }
         chunk.loaded = true;
         return true;
@@ -136,15 +174,16 @@ bool TileMap::isNearCamera(const ChunkDefinition& chunk, const Camera& camera) c
     const auto last = gridToWorld(chunk.originColumn + chunk.columns - 1, chunk.originRow + chunk.rows - 1);
     const float centerX = (first.x + last.x) * 0.5F;
     const float centerY = (first.y + last.y) * 0.5F;
-    const float extent = std::max(std::abs(last.x - first.x), std::abs(last.y - first.y)) * 0.5F + 256.0F;
+    const float extent = static_cast<float>(std::max(chunk.columns, chunk.rows))
+        * std::max(topDownTileWidth_, topDownTileHeight_) * camera.zoom() + 256.0F;
     return camera.isVisible(centerX, centerY, extent);
 }
 
-void TileMap::drawGround(const Renderer& renderer, const Camera& camera) const
+void TileMap::drawGround(const Renderer& renderer, const Camera& camera, const float elapsedSeconds) const
 {
     for (const auto& chunk : chunks_) {
         if (!chunk.loaded) continue;
-        for (const auto& tile : chunk.ground) drawSprite(renderer, camera, tile);
+        for (const auto& tile : chunk.ground) drawSprite(renderer, camera, tile, elapsedSeconds);
     }
 }
 
@@ -160,31 +199,35 @@ std::vector<WorldSprite> TileMap::visibleObjects(const Camera& camera) const
     return visible;
 }
 
-void TileMap::drawSprite(const Renderer& renderer, const Camera& camera, const WorldSprite& sprite)
+void TileMap::drawSprite(const Renderer& renderer, const Camera& camera, const WorldSprite& sprite,
+                         const float elapsedSeconds)
 {
     if (!sprite.texture || !camera.isVisible(sprite.worldX, sprite.worldY, 180.0F * sprite.scale)) return;
     const auto screen = camera.worldToScreen(sprite.worldX, sprite.worldY);
-    renderer.draw(*sprite.texture, screen.x - sprite.anchorX * sprite.scale,
-                  screen.y - sprite.anchorY * sprite.scale, sprite.scale);
+    const float scale = sprite.scale * camera.zoom();
+    renderer.draw(*sprite.texture, screen.x + sprite.screenOffsetX * camera.zoom() - sprite.anchorX * scale,
+                  screen.y + sprite.screenOffsetY * camera.zoom() - sprite.anchorY * scale, scale,
+                  VisualEffects::compose(sprite.visualEffects, elapsedSeconds));
 }
 
 void TileMap::clear() noexcept
 {
     chunks_.clear();
     assetDefinitions_.clear();
+    staticColliders_.clear();
     error_.clear();
 }
 
 ScreenPoint TileMap::gridToWorld(const int column, const int row) const noexcept
 {
-    return {(static_cast<float>(column) - static_cast<float>(row)) * halfTileWidth_,
-            (static_cast<float>(column) + static_cast<float>(row)) * halfTileHeight_};
+    return {static_cast<float>(column), static_cast<float>(row)};
 }
 
 WorldSprite TileMap::makeSprite(const AssetDefinition& asset, const int column, const int row) const
 {
     const auto world = gridToWorld(column, row);
-    return {asset.texture, world.x, world.y, asset.anchorX, asset.anchorY, asset.scale, world.y};
+    return {asset.texture, world.x, world.y, asset.anchorX, asset.anchorY, asset.scale,
+            world.y, asset.visualEffects};
 }
 
 } // namespace wg::engine

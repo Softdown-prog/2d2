@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "id": "grass_base_19",
+  "type": "Tile",
+  "category": "terrain/grass",
+  "file": "grass_base_19.png",
+  "size": {
+    "width": 160,
+    "height": 160
+  },
+  "origin": {
+    "x": 80,
+    "y": 80
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 160,
+    "cell_height": 160
+  }
+}

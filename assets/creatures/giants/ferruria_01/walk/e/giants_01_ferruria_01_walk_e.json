@@ -1,0 +1,82 @@
+{
+  "character": "giants_01",
+  "variant": "ferruria_01",
+  "animation": "walk",
+  "direction": "e",
+  "fps": 8,
+  "loop": true,
+  "canvas": {
+    "width": 256,
+    "height": 256
+  },
+  "origin": {
+    "x": 128,
+    "y": 224
+  },
+  "frames": [
+    {
+      "index": 1,
+      "source_index": 1,
+      "file": "giants_01_ferruria_01_walk_e_01.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.15
+    },
+    {
+      "index": 2,
+      "source_index": 2,
+      "file": "giants_01_ferruria_01_walk_e_02.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.15
+    },
+    {
+      "index": 3,
+      "source_index": 3,
+      "file": "giants_01_ferruria_01_walk_e_03.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.15
+    },
+    {
+      "index": 4,
+      "source_index": 4,
+      "file": "giants_01_ferruria_01_walk_e_04.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.15
+    },
+    {
+      "index": 5,
+      "source_index": 5,
+      "file": "giants_01_ferruria_01_walk_e_05.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.15
+    },
+    {
+      "index": 6,
+      "source_index": 6,
+      "file": "giants_01_ferruria_01_walk_e_06.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.15
+    },
+    {
+      "index": 7,
+      "source_index": 7,
+      "file": "giants_01_ferruria_01_walk_e_07.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.15
+    },
+    {
+      "index": 8,
+      "source_index": 8,
+      "file": "giants_01_ferruria_01_walk_e_08.png",
+      "offset_x": 0,
+      "offset_y": 0,
+      "scale": 0.15
+    }
+  ]
+}

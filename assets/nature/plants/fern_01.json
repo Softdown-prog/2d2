@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "fern_01",
+  "type": "Plant",
+  "category": "nature/plants",
+  "file": "fern_01.png",
+  "size": {
+    "width": 254,
+    "height": 185
+  },
+  "origin": {
+    "x": 127,
+    "y": 184
+  },
+  "projection": "top_down"
+}

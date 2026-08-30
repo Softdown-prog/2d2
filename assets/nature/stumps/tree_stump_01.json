@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "tree_stump_01",
+  "type": "Stump",
+  "category": "nature/stumps",
+  "file": "tree_stump_01.png",
+  "size": {
+    "width": 147,
+    "height": 213
+  },
+  "origin": {
+    "x": 73,
+    "y": 212
+  },
+  "projection": "top_down"
+}

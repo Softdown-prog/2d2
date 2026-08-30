@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "flowering_bush_01",
+  "type": "Bush",
+  "category": "nature/bushes",
+  "file": "flowering_bush_01.png",
+  "size": {
+    "width": 134,
+    "height": 99
+  },
+  "origin": {
+    "x": 67,
+    "y": 98
+  },
+  "projection": "top_down"
+}

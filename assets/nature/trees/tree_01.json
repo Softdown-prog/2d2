@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "tree_01",
+  "type": "Tree",
+  "category": "nature/trees",
+  "file": "tree_01.png",
+  "size": {
+    "width": 46,
+    "height": 35
+  },
+  "origin": {
+    "x": 23,
+    "y": 34
+  },
+  "projection": "top_down"
+}

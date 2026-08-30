@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "object_36",
+  "type": "Tile",
+  "category": "terrain/cracked",
+  "file": "object_36.png",
+  "size": {
+    "width": 119,
+    "height": 152
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 119,
+    "cell_height": 152
+  }
+}

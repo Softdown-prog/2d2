@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "grass_berry_bush_02",
+  "type": "Tile",
+  "category": "terrain/grass_detail",
+  "file": "grass_berry_bush_02.png",
+  "size": {
+    "width": 117,
+    "height": 158
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 117,
+    "cell_height": 158
+  }
+}

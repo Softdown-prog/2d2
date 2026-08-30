@@ -1,6 +1,8 @@
 #pragma once
 
 #include "engine/graphics/Camera.hpp"
+#include "engine/graphics/VisualEffects.hpp"
+#include "engine/physics/PhysicsWorld.hpp"
 
 #include <memory>
 #include <string>
@@ -21,16 +23,22 @@ struct WorldSprite {
     float anchorY { 0.0F };
     float scale { 1.0F };
     float sortY { 0.0F };
+    VisualEffectState visualEffects {};
+    float screenOffsetX { 0.0F };
+    float screenOffsetY { 0.0F };
 };
 
 class TileMap final {
 public:
     [[nodiscard]] bool loadWorld(const Renderer& renderer, AssetManager& assets, const std::string& worldPath,
                                  const std::string& assetRoot);
+    void configureCamera(Camera& camera) const noexcept;
     void updateStreaming(const Camera& camera);
-    void drawGround(const Renderer& renderer, const Camera& camera) const;
+    void drawGround(const Renderer& renderer, const Camera& camera, float elapsedSeconds) const;
     [[nodiscard]] std::vector<WorldSprite> visibleObjects(const Camera& camera) const;
-    static void drawSprite(const Renderer& renderer, const Camera& camera, const WorldSprite& sprite);
+    [[nodiscard]] const std::vector<physics::Aabb>& staticColliders() const noexcept { return staticColliders_; }
+    static void drawSprite(const Renderer& renderer, const Camera& camera, const WorldSprite& sprite,
+                           float elapsedSeconds);
     void clear() noexcept;
     [[nodiscard]] const std::string& error() const noexcept { return error_; }
 
@@ -40,6 +48,12 @@ private:
         float anchorX { 128.0F };
         float anchorY { 128.0F };
         float scale { 1.0F };
+        bool hasCollider { false };
+        float colliderOffsetX { 0.0F };
+        float colliderOffsetY { 0.0F };
+        float colliderWidth { 0.0F };
+        float colliderHeight { 0.0F };
+        VisualEffectState visualEffects {};
     };
 
     struct ChunkDefinition {
@@ -60,8 +74,11 @@ private:
 
     float halfTileWidth_ { 32.0F };
     float halfTileHeight_ { 16.0F };
+    float topDownTileWidth_ { 32.0F };
+    float topDownTileHeight_ { 32.0F };
     std::unordered_map<std::string, AssetDefinition> assetDefinitions_;
     std::vector<ChunkDefinition> chunks_;
+    std::vector<physics::Aabb> staticColliders_;
     std::string error_;
 };
 

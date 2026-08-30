@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "signpost_02",
+  "type": "Decoration",
+  "category": "objects/decorations",
+  "file": "signpost_02.png",
+  "size": {
+    "width": 101,
+    "height": 97
+  },
+  "origin": {
+    "x": 50,
+    "y": 96
+  },
+  "projection": "top_down"
+}

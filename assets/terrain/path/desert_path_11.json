@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "desert_path_11",
+  "type": "Tile",
+  "category": "terrain/path",
+  "file": "desert_path_11.png",
+  "size": {
+    "width": 160,
+    "height": 160
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 160,
+    "cell_height": 160
+  }
+}

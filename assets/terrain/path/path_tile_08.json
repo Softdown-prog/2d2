@@ -5,15 +5,16 @@
   "category": "terrain/path",
   "file": "path_tile_08.png",
   "size": {
-    "width": 64,
-    "height": 64
+    "width": 160,
+    "height": 160
   },
   "origin": {
-    "x": 32,
-    "y": 48
+    "x": 80,
+    "y": 80
   },
+  "projection": "top_down",
   "tile": {
-    "top_width": 64,
-    "top_height": 32
+    "cell_width": 160,
+    "cell_height": 160
   }
 }

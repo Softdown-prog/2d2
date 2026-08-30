@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "object_07",
+  "type": "Tile",
+  "category": "terrain/shore",
+  "file": "object_07.png",
+  "size": {
+    "width": 114,
+    "height": 154
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 114,
+    "cell_height": 154
+  }
+}

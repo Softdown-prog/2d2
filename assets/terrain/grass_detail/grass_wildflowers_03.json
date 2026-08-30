@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "grass_wildflowers_03",
+  "type": "Tile",
+  "category": "terrain/grass_detail",
+  "file": "grass_wildflowers_03.png",
+  "size": {
+    "width": 135,
+    "height": 158
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 135,
+    "cell_height": 158
+  }
+}

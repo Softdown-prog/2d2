@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "object_09",
+  "type": "Tile",
+  "category": "terrain/water",
+  "file": "object_09.png",
+  "size": {
+    "width": 116,
+    "height": 154
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 116,
+    "cell_height": 154
+  }
+}

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(worldgame VERSION 0.1.0 LANGUAGES CXX)
+project(worldgame VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -42,9 +42,61 @@ FetchContent_Declare(
 set(JSON_BuildTests OFF CACHE INTERNAL "")
 FetchContent_MakeAvailable(nlohmann_json)
 
+# Lua is kept behind a small game-facing wrapper.  Gameplay scripts remain
+# data/code authored by designers, while SDL and rendering stay independent.
+FetchContent_Declare(
+    lua
+    URL https://www.lua.org/ftp/lua-5.4.8.tar.gz
+)
+FetchContent_MakeAvailable(lua)
+
+add_library(worldgame_lua STATIC
+    ${lua_SOURCE_DIR}/src/lapi.c
+    ${lua_SOURCE_DIR}/src/lauxlib.c
+    ${lua_SOURCE_DIR}/src/lbaselib.c
+    ${lua_SOURCE_DIR}/src/lcode.c
+    ${lua_SOURCE_DIR}/src/lcorolib.c
+    ${lua_SOURCE_DIR}/src/lctype.c
+    ${lua_SOURCE_DIR}/src/ldblib.c
+    ${lua_SOURCE_DIR}/src/ldebug.c
+    ${lua_SOURCE_DIR}/src/ldo.c
+    ${lua_SOURCE_DIR}/src/ldump.c
+    ${lua_SOURCE_DIR}/src/lfunc.c
+    ${lua_SOURCE_DIR}/src/lgc.c
+    ${lua_SOURCE_DIR}/src/linit.c
+    ${lua_SOURCE_DIR}/src/liolib.c
+    ${lua_SOURCE_DIR}/src/llex.c
+    ${lua_SOURCE_DIR}/src/lmathlib.c
+    ${lua_SOURCE_DIR}/src/lmem.c
+    ${lua_SOURCE_DIR}/src/loadlib.c
+    ${lua_SOURCE_DIR}/src/lobject.c
+    ${lua_SOURCE_DIR}/src/lopcodes.c
+    ${lua_SOURCE_DIR}/src/loslib.c
+    ${lua_SOURCE_DIR}/src/lparser.c
+    ${lua_SOURCE_DIR}/src/lstate.c
+    ${lua_SOURCE_DIR}/src/lstring.c
+    ${lua_SOURCE_DIR}/src/lstrlib.c
+    ${lua_SOURCE_DIR}/src/ltable.c
+    ${lua_SOURCE_DIR}/src/ltablib.c
+    ${lua_SOURCE_DIR}/src/ltm.c
+    ${lua_SOURCE_DIR}/src/lundump.c
+    ${lua_SOURCE_DIR}/src/lutf8lib.c
+    ${lua_SOURCE_DIR}/src/lvm.c
+    ${lua_SOURCE_DIR}/src/lzio.c
+)
+target_include_directories(worldgame_lua PUBLIC ${lua_SOURCE_DIR}/src)
+
+add_library(worldgame_scripting STATIC
+    src/game/scripting/ScriptRuntime.cpp
+)
+target_include_directories(worldgame_scripting PUBLIC src)
+target_link_libraries(worldgame_scripting PUBLIC worldgame_lua)
+
 add_library(worldgame_engine_core STATIC
     src/engine/core/GameClock.cpp
+    src/engine/physics/PhysicsWorld.cpp
     src/engine/graphics/Camera.cpp
+    src/engine/graphics/VisualEffects.cpp
     src/engine/config/Config.cpp
     src/engine/animation/Animation.cpp
     src/engine/animation/Animator.cpp
@@ -69,9 +121,14 @@ target_compile_definitions(worldgame_engine PRIVATE
     WG_DEFAULT_CONFIG_PATH="${CMAKE_CURRENT_SOURCE_DIR}/config/game.json"
 )
 
+add_library(worldgame_rpg STATIC
+    src/game/rpg/Rpg.cpp
+)
+target_include_directories(worldgame_rpg PUBLIC src)
+
 add_library(worldgame_game STATIC src/game/Game.cpp)
 target_include_directories(worldgame_game PUBLIC src)
-target_link_libraries(worldgame_game PUBLIC worldgame_engine)
+target_link_libraries(worldgame_game PUBLIC worldgame_engine worldgame_scripting worldgame_rpg)
 target_compile_definitions(worldgame_game PRIVATE
     WG_ASSET_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/assets"
     WG_PROJECT_ROOT="${CMAKE_CURRENT_SOURCE_DIR}"
@@ -112,7 +169,7 @@ endif()
 include(CTest)
 if(BUILD_TESTING)
     add_executable(worldgame_tests tests/engine_tests.cpp)
-    target_link_libraries(worldgame_tests PRIVATE worldgame_engine_core)
+    target_link_libraries(worldgame_tests PRIVATE worldgame_engine_core worldgame_scripting worldgame_rpg)
     target_compile_definitions(worldgame_tests PRIVATE WG_PROJECT_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
     add_test(NAME worldgame.engine COMMAND worldgame_tests)
 endif()

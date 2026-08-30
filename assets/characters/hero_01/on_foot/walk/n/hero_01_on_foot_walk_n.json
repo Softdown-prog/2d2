@@ -1,12 +1,14 @@
 {
+  "image_format": "png",
   "character": "hero_01",
   "variant": "on_foot",
   "animation": "walk",
   "direction": "n",
   "fps": 8,
   "loop": true,
+  "projection": "top_down",
   "canvas": {
-    "width": 255,
+    "width": 256,
     "height": 256
   },
   "origin": {
@@ -16,59 +18,51 @@
   "frames": [
     {
       "index": 1,
+      "source_index": 1,
       "file": "hero_01_on_foot_walk_n_01.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 1.0
+      "scale": 0.25
     },
     {
       "index": 2,
+      "source_index": 2,
       "file": "hero_01_on_foot_walk_n_02.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 1.0
+      "scale": 0.25
     },
     {
       "index": 3,
+      "source_index": 3,
       "file": "hero_01_on_foot_walk_n_03.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 1.0
+      "scale": 0.25
     },
     {
       "index": 4,
+      "source_index": 4,
       "file": "hero_01_on_foot_walk_n_04.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 1.0
+      "scale": 0.25
     },
     {
       "index": 5,
+      "source_index": 5,
       "file": "hero_01_on_foot_walk_n_05.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 1.0
+      "scale": 0.25
     },
     {
       "index": 6,
+      "source_index": 6,
       "file": "hero_01_on_foot_walk_n_06.png",
       "offset_x": 0,
       "offset_y": 0,
-      "scale": 1.0
-    },
-    {
-      "index": 7,
-      "file": "hero_01_on_foot_walk_n_07.png",
-      "offset_x": 0,
-      "offset_y": 0,
-      "scale": 1.0
-    },
-    {
-      "index": 8,
-      "file": "hero_01_on_foot_walk_n_08.png",
-      "offset_x": 0,
-      "offset_y": 0,
-      "scale": 1.0
+      "scale": 0.25
     }
   ]
 }

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "engine/graphics/VisualEffects.hpp"
+
 #include <SDL3/SDL.h>
 
 #include <string>
@@ -20,6 +22,9 @@ public:
     [[nodiscard]] bool create(const std::string& title, int width, int height, bool fullscreen, bool vsync);
     void clear(unsigned char red = 28, unsigned char green = 36, unsigned char blue = 48) const;
     void draw(const Texture& texture, float x, float y, float scale = 1.0F) const;
+    void draw(const Texture& texture, float x, float y, float scale, const SpriteVisualStyle& style) const;
+    void drawSceneOverlays(const SceneVisualStyle& style) const;
+    void setWindowTitle(const std::string& title) const;
     void present() const;
     void destroy() noexcept;
 

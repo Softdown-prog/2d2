@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "id": "object_039",
+  "type": "Decoration",
+  "category": "objects/detected",
+  "file": "object_039.png",
+  "size": {
+    "width": 97,
+    "height": 105
+  },
+  "origin": {
+    "x": 48,
+    "y": 104
+  }
+}

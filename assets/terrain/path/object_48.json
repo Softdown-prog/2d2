@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "object_48",
+  "type": "Tile",
+  "category": "terrain/path",
+  "file": "object_48.png",
+  "size": {
+    "width": 117,
+    "height": 172
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 117,
+    "cell_height": 172
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "fallen_log_01",
+  "type": "Log",
+  "category": "nature/logs",
+  "file": "fallen_log_01.png",
+  "size": {
+    "width": 132,
+    "height": 209
+  },
+  "origin": {
+    "x": 66,
+    "y": 208
+  },
+  "projection": "top_down"
+}

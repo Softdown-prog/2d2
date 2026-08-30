@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "image_format": "png",
+  "id": "dirt_path_straight_01",
+  "type": "Tile",
+  "category": "terrain/path",
+  "file": "dirt_path_straight_01.png",
+  "size": {
+    "width": 116,
+    "height": 183
+  },
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "projection": "top_down",
+  "tile": {
+    "cell_width": 116,
+    "cell_height": 183
+  }
+}
