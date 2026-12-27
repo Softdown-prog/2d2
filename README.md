@@ -126,3 +126,7 @@ ctest --test-dir build -C Debug --output-on-failure
 ## Próximos passos
 
 O projeto ainda é uma base de protótipo. Os passos naturais são expandir os dados de mundo, definir colisores para os objetos, conectar as regras de RPG à interface e ao combate, e mover as mutações autoritativas para um servidor quando o multiplayer for iniciado.
+
+## Contato para licenciamento
+
+Para consultas sobre licenciamento de materiais de titularidade da Softdown, escreva para **softloady@gmail.com**. As licenças e permissões existentes permanecem inalteradas.
